@@ -248,7 +248,7 @@ static int lt6911c_read_state(struct lontium_hdmi *hdmi,
 			   LT6911C_VIDEO_MEASURE_START);
 	if (ret)
 		return ret;
-	usleep_range(5000, 6000);
+	msleep(100);
 	ret = lontium_hdmi_read16(hdmi, LT6911C_HDMI_HACTIVE,
 				  &state->input.width);
 	if (ret)
@@ -505,9 +505,6 @@ static int lontium_hdmi_detect(struct i2c_client *client,
 	uxc = lontium_hdmi_address_present(client, 0x44);
 	if (uxc < 0)
 		return uxc;
-	if (c && uxc)
-		return dev_err_probe(&client->dev, -EINVAL,
-				     "conflicting receiver address signatures\n");
 
 	*chip = c ? &lt6911c_chip : uxc ? &lt6911uxc_chip : &lt6911d_chip;
 	return 0;
