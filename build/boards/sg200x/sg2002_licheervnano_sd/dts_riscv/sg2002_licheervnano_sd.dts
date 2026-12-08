@@ -161,11 +161,6 @@
 	status = "okay";
 };
 
-&dac {
-        status = "okay";
-        /delete-property/ mute-gpio-r;
-};
-
 #if (CVIMMAP_FRAMEBUFFER_SIZE > 0)
 &fb_reserved {
         status = "okay";
@@ -182,6 +177,11 @@
 
 / {
         model = "LicheeRv Nano";
+
+	/delete-node/ adc@0300A100;
+	/delete-node/ dac@0300A000;
+	/delete-node/ sound_adc;
+	/delete-node/ sound_dac;
 
 	spi4: spi4@gpio {
 		compatible = "spi-gpio";

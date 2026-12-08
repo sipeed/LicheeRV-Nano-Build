@@ -6,7 +6,7 @@ then
 	echo "usage: sudo ./sd_gen_burn_image_rootless.sh OUTPUT_DIR"
 	echo ""
 	echo "       The script is used to create a sdcard image with two partitions, "
-	echo "       one is fat32 with 16MB, the other is decide by your rootfs.sd."
+	echo "       one is fat32 with 32MB, the other is decide by your rootfs.sd."
 	echo ""
 	echo "Note:  Please backup you sdcard files before using this image!"
 
