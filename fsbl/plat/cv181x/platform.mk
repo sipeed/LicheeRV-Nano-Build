@@ -14,6 +14,11 @@ TEST_FROM_SPINOR1 := 0
 
 DEFINES += -DLZ4_USER_MEMORY_FUNCTIONS=1
 
+# PWR_GPIO6/8 are board-specific. Other SG200x and CV181x boards share BL2.
+ifeq ($(PROJECT_FULLNAME),sg2002_licheervnano_sd)
+DEFINES += -DCONFIG_AXP2101_DDR
+endif
+
 # ifeq ($(FSBL_SECURE_BOOT_SUPPORT),1)
 DEFINES += \
 	-DNO_ALLOCS \

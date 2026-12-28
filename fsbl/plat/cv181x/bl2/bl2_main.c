@@ -6,6 +6,10 @@
 #include <delay_timer.h>
 #include <rom_api.h>
 #include <cpu.h>
+#ifdef CONFIG_AXP2101_DDR
+#include "axp2101_ddr.h"
+#endif
+
 enum CHIP_CLK_MODE chip_clk_mode = CLK_ND;
 #ifdef RTOS_ENABLE_FREERTOS
 int init_comm_info(int ret)
@@ -89,6 +93,9 @@ void bl2_main(void)
 #ifndef NO_DDR_CFG //for fpga
 	jump_to_warmboot_entry();
 #endif
+#endif
+#ifdef CONFIG_AXP2101_DDR
+	axp2101_ddr_supply();
 #endif
 	load_ddr();
 
